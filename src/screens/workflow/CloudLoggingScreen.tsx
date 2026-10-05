@@ -6,6 +6,20 @@ import * as workflowApi from '../../api/workflow';
 import { useProject } from '../../context/ProjectContext';
 import { colors, spacing } from '../../theme/theme';
 
+function getLogLineColor(line: string) {
+  if (!line) return '#f1f5f9';
+  if (/exception|error|fatal|crash|failure|fail|rejected/i.test(line)) return '#f87171';
+  if (/warn|warning/i.test(line)) return '#fbbf24';
+  if (/HTTP\/\S+\s+2\d\d|\b200\s+OK\b|\bstatus:\s*2\d\d\b|\[SUCCESS\]/i.test(line)) return '#4ade80';
+  if (/HTTP\/\S+\s+[45]\d\d|\bstatus:\s*[45]\d\d\b/i.test(line)) return '#f87171';
+  if (/HTTP\/\S+\s+3\d\d|\bstatus:\s*3\d\d\b/i.test(line)) return '#38bdf8';
+  if (/^NETLOG>|SocketTimeoutException|UnknownHostException|SSLHandshakeException|SSLException|ConnectException|SocketException|\b(GET|POST|PUT|DELETE|PATCH|HEAD)\b/i.test(line)) return '#38bdf8';
+  if (/\b(?:https?|wss?):\/\/[^\s]+/i.test(line)) return '#38bdf8';
+  if (/^\[D\]|^\[DEBUG\]|debug:/i.test(line)) return '#c084fc';
+  if (/^\[I\]|^\[INFO\]|info:/i.test(line)) return '#60a5fa';
+  return '#f1f5f9';
+}
+
 export default function CloudLoggingScreen() {
   const { state, refreshState } = useProject();
   const [lines, setLines] = useState<string[]>([]);
@@ -95,10 +109,17 @@ export default function CloudLoggingScreen() {
         </View>
         <ScrollView style={styles.logBox} refreshControl={undefined}>
           {lines.length === 0 ? (
-            <Text style={styles.emptyLog}>{loading ? 'Loading…' : 'No logs received yet.'}</Text>
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyLogTitle}>No logs received yet</Text>
+              <Text style={styles.emptyLog}>
+                {loading
+                  ? 'Loading logs from server…'
+                  : 'Logs and crash reports will stream here once the rebuilt app is launched on a device.'}
+              </Text>
+            </View>
           ) : (
             lines.map((line, idx) => (
-              <Text key={idx} style={styles.logLine}>
+              <Text key={idx} style={[styles.logLine, { color: getLogLineColor(line) }]}>
                 {line}
               </Text>
             ))
@@ -133,8 +154,38 @@ const styles = StyleSheet.create({
   statusBadgeText: { fontWeight: '700', fontSize: 13 },
   statusTextEnabled: { color: colors.success },
   statusTextDisabled: { color: colors.textMuted },
-  logHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  logBox: { maxHeight: 260, backgroundColor: colors.surfaceAlt, borderRadius: 8, padding: spacing.sm },
-  logLine: { color: colors.text, fontFamily: 'monospace', fontSize: 11, marginBottom: 2 },
-  emptyLog: { color: colors.textMuted, fontSize: 12 },
+  logHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.xs },
+  logBox: {
+    maxHeight: 280,
+    backgroundColor: '#070b14',
+    borderRadius: 8,
+    padding: spacing.sm,
+    borderWidth: 1,
+    borderColor: '#233047',
+    marginVertical: spacing.xs,
+  },
+  logLine: {
+    fontFamily: 'monospace',
+    fontSize: 11.5,
+    lineHeight: 16,
+    marginBottom: 2,
+  },
+  emptyContainer: {
+    paddingVertical: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyLogTitle: {
+    color: '#f1f5f9',
+    fontSize: 13,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  emptyLog: {
+    color: '#94a3b8',
+    fontSize: 12,
+    textAlign: 'center',
+    lineHeight: 16,
+    paddingHorizontal: 16,
+  },
 });
