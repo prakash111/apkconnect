@@ -54,7 +54,7 @@ export function HelperText({ children }: { children: React.ReactNode }) {
 export function Input(props: TextInputProps) {
   return (
     <TextInput
-      placeholderTextColor="#64748b"
+      placeholderTextColor="#94a3b8"
       style={[styles.input, props.multiline ? styles.inputMultiline : null, props.style]}
       {...props}
     />

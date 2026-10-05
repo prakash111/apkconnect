@@ -404,8 +404,31 @@ export default function AdminBlogsScreen() {
         </Pressable>
       </View>
 
-      <Banner type="error" message={error} />
-      <Banner type="success" message={message} />
+      {error ? (
+        <View style={styles.errorBox}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.errorBoxTitle}>⚠️ Issue with Request</Text>
+            <Text style={styles.errorBoxText} numberOfLines={error.length > 180 ? 3 : undefined}>
+              {error}
+            </Text>
+          </View>
+          <Pressable onPress={() => setError('')} style={styles.errorDismiss}>
+            <Text style={styles.errorDismissText}>✕</Text>
+          </Pressable>
+        </View>
+      ) : null}
+
+      {message ? (
+        <View style={styles.successBox}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.successBoxTitle}>✓ Success</Text>
+            <Text style={styles.successBoxText}>{message}</Text>
+          </View>
+          <Pressable onPress={() => setMessage('')} style={styles.errorDismiss}>
+            <Text style={styles.errorDismissText}>✕</Text>
+          </Pressable>
+        </View>
+      ) : null}
 
       {/* ============================================================== */}
       {/* MODE 1: ON-DEMAND AI GENERATOR */}
@@ -413,9 +436,9 @@ export default function AdminBlogsScreen() {
       {activeTab === 'ai_generate' && (
         <Card>
           <View style={styles.cardHeaderRow}>
-            <SectionTitle>Mode 1: Anti-Gravity AI Generator</SectionTitle>
+            <Text style={styles.cardHeaderTitle}>Mode 1: Anti-Gravity AI Generator</Text>
             <View style={styles.badge}>
-              <Text style={styles.badgeText}>Anti-Gravity agy CLI</Text>
+              <Text style={styles.badgeText}>⚡ agy CLI</Text>
             </View>
           </View>
 
@@ -541,7 +564,7 @@ export default function AdminBlogsScreen() {
       {activeTab === 'auto_schedule' && (
         <Card>
           <View style={styles.cardHeaderRow}>
-            <SectionTitle>Mode 2: Auto Schedule Blog Engine</SectionTitle>
+            <Text style={styles.cardHeaderTitle}>Mode 2: Auto Schedule Engine</Text>
             <View
               style={[
                 styles.statusPill,
@@ -821,7 +844,62 @@ export default function AdminBlogsScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: spacing.md, paddingBottom: spacing.xl * 2 },
+  content: { padding: spacing.md, paddingBottom: 140 },
+
+  // Notification / Alert boxes
+  errorBox: {
+    backgroundColor: '#3b1219',
+    borderColor: '#b91c1c',
+    borderWidth: 1,
+    borderRadius: radius.sm,
+    padding: 12,
+    marginBottom: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  errorBoxTitle: {
+    color: '#fca5a5',
+    fontWeight: '700',
+    fontSize: 13,
+    marginBottom: 2,
+  },
+  errorBoxText: {
+    color: '#fecaca',
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  errorDismiss: {
+    padding: 6,
+    alignSelf: 'flex-start',
+  },
+  errorDismissText: {
+    color: '#f87171',
+    fontWeight: '700',
+    fontSize: 14,
+  },
+  successBox: {
+    backgroundColor: '#052e16',
+    borderColor: '#15803d',
+    borderWidth: 1,
+    borderRadius: radius.sm,
+    padding: 12,
+    marginBottom: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  successBoxTitle: {
+    color: '#86efac',
+    fontWeight: '700',
+    fontSize: 13,
+    marginBottom: 2,
+  },
+  successBoxText: {
+    color: '#bbf7d0',
+    fontSize: 12,
+    lineHeight: 16,
+  },
 
   // Tabs
   tabContainer: {
@@ -854,7 +932,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 4,
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: spacing.xs,
+  },
+  cardHeaderTitle: {
+    color: colors.text,
+    fontSize: 16,
+    fontWeight: '700',
+    flex: 1,
+    minWidth: 180,
   },
   subtext: {
     color: colors.textMuted,
@@ -865,20 +952,26 @@ const styles = StyleSheet.create({
   badge: {
     backgroundColor: '#312e81',
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: 6,
+    alignSelf: 'flex-start',
   },
   badgeText: {
-    color: '#a5b4fc',
+    color: '#c7d2fe',
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: '700',
   },
 
   // Inputs & Chips
   input: {
     color: '#F8FAFC',
     backgroundColor: '#1E293B',
-    borderColor: '#334155',
+    borderWidth: 1,
+    borderColor: '#475569',
+    borderRadius: radius.sm,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 14,
     marginBottom: spacing.xs,
   },
   chipRow: {
