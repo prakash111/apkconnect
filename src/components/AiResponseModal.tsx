@@ -36,6 +36,27 @@ function parseMessageToSteps(message: string): { steps: ActionStep[]; filePaths:
   const steps: ActionStep[] = [];
   const filePathsSet = new Set<string>();
 
+  // 1. Direct bullet point extractor for lines like "- Modified [res/values/colors.xml]: details"
+  const modRegex = /(?:-\s*Modified|Modify)\s*\[?\s*([a-zA-Z0-9_\-\/\.]+\.[a-zA-Z0-9]+)\s*\]?\s*:\s*(.*)/gi;
+  let mMatch;
+  let stepId = 1;
+  while ((mMatch = modRegex.exec(message)) !== null) {
+    const fPath = mMatch[1].trim();
+    const detail = mMatch[2].trim();
+    filePathsSet.add(fPath);
+    steps.push({
+      id: stepId++,
+      title: `Modify ${fPath}`,
+      filePath: fPath,
+      description: detail || `Applied modifications to ${fPath}`,
+      codeSnippet: undefined
+    });
+  }
+
+  if (steps.length > 0) {
+    return { steps, filePaths: Array.from(filePathsSet) };
+  }
+
   // Extract explicit file path references (e.g. res/values/strings.xml, AndroidManifest.xml)
   const pathRegex = /`?([a-zA-Z0-9_\-\.\/]+\.(xml|java|smali|kt|json|gradle|txt|properties))`?/g;
   let pathMatch;
@@ -60,7 +81,6 @@ function parseMessageToSteps(message: string): { steps: ActionStep[]; filePaths:
     .map(p => p.trim())
     .filter(p => p.length > 0);
 
-  let stepId = 1;
   let codeIndex = 0;
 
   paragraphs.forEach(p => {
@@ -90,8 +110,6 @@ function parseMessageToSteps(message: string): { steps: ActionStep[]; filePaths:
         title = 'Update AndroidManifest.xml';
       } else if (cleanText.toLowerCase().includes('string') || cleanText.toLowerCase().includes('name')) {
         title = 'Update Application Name & Strings';
-      } else if (cleanText.toLowerCase().includes('no change') || cleanText.toLowerCase().includes('not a specific')) {
-        title = 'Verification & Note';
       }
 
       steps.push({

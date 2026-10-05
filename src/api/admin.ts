@@ -71,6 +71,51 @@ export async function deleteAdminBlog(id: number) {
   return apiCall('delete_admin_blog', { id });
 }
 
+// --- Anti-Gravity AI Blog Generator & Auto Schedule ---
+export interface AutoBlogSettings {
+  auto_blog_enabled: string;
+  auto_blog_frequency_per_day: string;
+  auto_blog_interval_hours: string;
+  auto_blog_num_per_run: string;
+  auto_blog_categories: string;
+  auto_blog_model: string;
+  auto_blog_prompt_focus: string;
+  auto_blog_total_generated?: number;
+  auto_blog_last_run?: string;
+  auto_blog_next_run?: string;
+  auto_blog_log?: Array<{
+    timestamp: string;
+    trigger: string;
+    generated_count: number;
+    items?: Array<{ id: number; title: string; slug: string; category?: string }>;
+    errors?: string[];
+  }>;
+}
+
+export interface GenerateBlogParams {
+  mode?: string;
+  topic?: string;
+  category?: string;
+  model?: string;
+  auto_publish?: 0 | 1;
+}
+
+export async function getAdminBlogAutoSettings() {
+  return apiCall('get_admin_blog_auto_settings');
+}
+
+export async function saveAdminBlogAutoSettings(settings: Partial<AutoBlogSettings>) {
+  return apiCall('save_admin_blog_auto_settings', settings);
+}
+
+export async function generateBlogWithAi(params: GenerateBlogParams) {
+  return apiCall('generate_blog_antigravity', params);
+}
+
+export async function triggerAutoBlogSchedule(force = true) {
+  return apiCall('trigger_auto_blog_schedule', { force: force ? 1 : 0 });
+}
+
 // --- FAQs ---
 export interface FaqInput {
   id?: number;

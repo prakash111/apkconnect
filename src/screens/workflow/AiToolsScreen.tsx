@@ -106,9 +106,9 @@ export default function AiToolsScreen({ navigation }: any) {
 
   return (
     <ScrollView style={styles.flex} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      {/* Command Prompt & Custom Requests Input Block */}
+      {/* AI Command Prompt & Custom Requests Input Block */}
       <Card style={styles.promptCard}>
-        <Text style={styles.promptTitle}>💻 Command Prompt & Custom Requests</Text>
+        <Text style={styles.promptTitle}>💻 AI Command Prompt & Custom Requests</Text>
         <Text style={styles.promptSubtitle}>
           Type your required code modifications or feature requests for this decompiled project context:
         </Text>
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   promptCard: { backgroundColor: '#0F172A', borderColor: '#334155', borderWidth: 1 },
   promptTitle: { color: '#F8FAFC', fontSize: 16, fontWeight: '700', marginBottom: 4 },
   promptSubtitle: { color: '#94A3B8', fontSize: 12, marginBottom: spacing.sm, lineHeight: 16 },
-  promptInput: { minHeight: 80, color: '#F8FAFC', backgroundColor: '#1E293B', borderColor: '#334155' },
+  promptInput: { minHeight: 80, color: '#F8FAFC', backgroundColor: '#1E293B', borderColor: '#334155', borderRadius: 16 },
   submitBtn: { marginTop: spacing.sm, backgroundColor: colors.primary },
   fixFile: { color: colors.text, fontWeight: '700', fontFamily: 'monospace', fontSize: 13 },
   fixExplanation: { color: colors.textMuted, marginTop: 6, marginBottom: spacing.sm, fontSize: 13 },

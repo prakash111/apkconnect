@@ -84,6 +84,10 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
       setNewBuildAvailable(true);
     }
 
+    if ((next as any)?.recent_action) {
+      setRecentAction((next as any).recent_action);
+    }
+
     setState(next);
   }, []);
 
