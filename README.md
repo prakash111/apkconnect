@@ -1,3 +1,5 @@
+[![CI](https://github.com/prakash111/apkconnect/actions/workflows/ci.yml/badge.svg)](https://github.com/prakash111/apkconnect/actions/workflows/ci.yml)
+
 # APK Tool Companion (React Native / Android)
 
 A native Android companion app for your **APK Tool Studio** web platform. This app is a
